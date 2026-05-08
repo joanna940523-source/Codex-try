@@ -94,6 +94,8 @@ const cartEmpty = document.querySelector("#cartEmpty");
 const cartCount = document.querySelector("#cartCount");
 const cartSubtotal = document.querySelector("#cartSubtotal");
 const walletHeader = document.querySelector("#walletHeader");
+const walletToggle = document.querySelector("#walletToggle");
+const walletPanel = document.querySelector("#walletPanel");
 const walletBalance = document.querySelector("#walletBalance");
 const walletForm = document.querySelector("#walletForm");
 const walletAmount = document.querySelector("#walletAmount");
@@ -239,6 +241,24 @@ function closeCart() {
   cartDrawer.setAttribute("aria-hidden", "true");
 }
 
+function openWallet() {
+  walletPanel.hidden = false;
+  walletToggle.setAttribute("aria-expanded", "true");
+}
+
+function closeWallet() {
+  walletPanel.hidden = true;
+  walletToggle.setAttribute("aria-expanded", "false");
+}
+
+function toggleWallet() {
+  if (walletPanel.hidden) {
+    openWallet();
+  } else {
+    closeWallet();
+  }
+}
+
 categoryTabs.addEventListener("click", (event) => {
   const button = event.target.closest("[data-category]");
   if (!button) return;
@@ -264,6 +284,16 @@ sortSelect.addEventListener("change", (event) => {
 
 document.querySelector("#cartOpen").addEventListener("click", openCart);
 document.querySelector("#cartClose").addEventListener("click", closeCart);
+walletToggle.addEventListener("click", toggleWallet);
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".wallet-menu")) closeWallet();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeWallet();
+    closeCart();
+  }
+});
 cartDrawer.addEventListener("click", (event) => {
   if (event.target === cartDrawer) closeCart();
 });
@@ -305,6 +335,8 @@ checkoutButton.addEventListener("click", () => {
 
   if (state.wallet < subtotal) {
     setWalletMessage(`Add ${formatCurrency(subtotal - state.wallet)} more to pay.`, "error");
+    closeCart();
+    openWallet();
     walletAmount.focus();
     return;
   }

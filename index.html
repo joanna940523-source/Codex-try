@@ -19,9 +19,38 @@
         <a href="#service">Service</a>
       </nav>
       <div class="header-actions">
-        <div class="wallet-pill" aria-label="Wallet balance">
-          <span>Wallet</span>
-          <strong id="walletHeader">$150.00</strong>
+        <div class="wallet-menu">
+          <button
+            class="wallet-pill"
+            type="button"
+            id="walletToggle"
+            aria-expanded="false"
+            aria-controls="walletPanel"
+          >
+            <span>Wallet</span>
+            <strong id="walletHeader">$150.00</strong>
+          </button>
+          <section class="wallet-card wallet-popover" id="walletPanel" aria-label="Wallet" hidden>
+            <div class="wallet-card-head">
+              <span>Wallet balance</span>
+              <strong id="walletBalance">$150.00</strong>
+            </div>
+            <form class="wallet-form" id="walletForm">
+              <label>
+                <span>Add money</span>
+                <input
+                  id="walletAmount"
+                  type="number"
+                  min="1"
+                  step="1"
+                  placeholder="Amount"
+                  inputmode="numeric"
+                />
+              </label>
+              <button class="wallet-add-button" type="submit">Add</button>
+            </form>
+            <p class="wallet-message" id="walletMessage">Pay from wallet at checkout.</p>
+          </section>
         </div>
         <button class="cart-button" type="button" id="cartOpen">
           <span class="cart-icon" aria-hidden="true">Bag</span>
@@ -120,27 +149,6 @@
         <div class="cart-items" id="cartItems"></div>
         <div class="cart-empty" id="cartEmpty">Your bag is empty.</div>
         <div class="cart-total">
-          <section class="wallet-card" aria-label="Wallet">
-            <div class="wallet-card-head">
-              <span>Wallet balance</span>
-              <strong id="walletBalance">$150.00</strong>
-            </div>
-            <form class="wallet-form" id="walletForm">
-              <label>
-                <span>Add money</span>
-                <input
-                  id="walletAmount"
-                  type="number"
-                  min="1"
-                  step="1"
-                  placeholder="Amount"
-                  inputmode="numeric"
-                />
-              </label>
-              <button class="wallet-add-button" type="submit">Add</button>
-            </form>
-            <p class="wallet-message" id="walletMessage">Pay from wallet at checkout.</p>
-          </section>
           <div>
             <span>Subtotal</span>
             <strong id="cartSubtotal">$0.00</strong>
